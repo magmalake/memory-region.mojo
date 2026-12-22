@@ -92,7 +92,7 @@ struct HeapRegion(Movable, Region):
     def close(deinit self):
         """Hand the allocation back, now rather than at the end of scope."""
         if self._base != 0:
-            Pointer[UInt64, MutUntrackedOrigin](
+            Pointer[UInt64, MutUnsafeUntrackedOrigin](
                 unsafe_from_address=self._base
             ).unsafe_free()
 
