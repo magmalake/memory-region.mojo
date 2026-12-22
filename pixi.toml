@@ -1,6 +1,6 @@
 [workspace]
 authors = ["Marius S <39998+winding-lines@users.noreply.github.com>"]
-channels = ["https://conda.modular.com/max", "conda-forge"]
+channels = ["https://conda.modular.com/max-nightly", "https://conda.modular.com/max", "conda-forge"]
 name = "memory-region.mojo"
 version = "0.2.5"
 description = "Bytes that survive being moved: a region — heap or shared mapping — and a bump allocator that hands out offsets rather than addresses."
@@ -32,18 +32,18 @@ name = "memory_region"
 format = "precompiled"
 
 [package.host-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 # One toolchain: the tin, its tests and every consumer use the same Mojo
 # release. A precompiled Mojo package (.mojoc) loads only in the compiler
 # version that built it, so the pin is exact here and in [package] above, and
 # it moves across all magmalake tins together.
 [dependencies]
-mojo-compiler = "==1.3.0"
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "bf35f14774d6e2c71bf74ecb6a7896dad708a24a" }
+mojo-compiler = "==1.4.0.dev2026122109"
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "889f1a724bf4c36650b62632dba0beaa8e6ab171" }
