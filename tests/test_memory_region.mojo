@@ -40,7 +40,9 @@ def test_into_raw_hands_the_bytes_over() raises:
     assert_equal(at, 0)
     var base = bump^.into_raw()
     assert_true(base != 0)
-    Pointer[UInt64, MutUntrackedOrigin](unsafe_from_address=base).unsafe_free()
+    Pointer[UInt64, MutUnsafeUntrackedOrigin](
+        unsafe_from_address=base
+    ).unsafe_free()
 
 
 def test_append_copies_and_says_where() raises:
@@ -148,7 +150,7 @@ def test_a_shared_mapping_refuses_what_does_not_fit() raises:
         _ = mapped.span[DType.uint8](4097, 0)
     # a count big enough to overflow offset + count * 8 back into range
     with assert_raises(contains="run past the end"):
-        _ = mapped.span[DType.float64](8, Int.MAX // 4)
+        _ = mapped.span[DType.float64](8, Int.max // 4)
     with assert_raises(contains="not aligned"):
         _ = mapped.span[DType.float64](12, 1)
     # zero values at the very end is a legitimate empty buffer

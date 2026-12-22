@@ -111,9 +111,11 @@ struct BumpAllocator[R: Region & Deinitable](Movable):
             length=count,
         )
 
-    def unsafe_ptr(self, offset: Int) -> Pointer[UInt8, MutUntrackedOrigin]:
+    def unsafe_ptr(
+        self, offset: Int
+    ) -> Pointer[UInt8, MutUnsafeUntrackedOrigin]:
         """A writable pointer to `offset`, valid in this process only."""
-        return Pointer[UInt8, MutUntrackedOrigin](
+        return Pointer[UInt8, MutUnsafeUntrackedOrigin](
             unsafe_from_address=self.region.base() + offset
         )
 
