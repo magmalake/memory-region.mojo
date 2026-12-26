@@ -25,7 +25,7 @@ From 0.2.6 it is also a prebuilt conda package on [Mojo Forge](https://forge.moj
 
 ```sh
 pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
-pixi add memory-region
+pixi add "https://forge.mojolang.org::memory-region"
 ```
 
 ## The idea
