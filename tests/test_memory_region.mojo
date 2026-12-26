@@ -6,6 +6,7 @@ the whole library exists to provide and the thing that would be impossible if
 `take` returned addresses.
 """
 
+from std.tempfile import mkdtemp
 from std.testing import TestSuite, assert_equal, assert_raises, assert_true
 
 from memory_region import (
@@ -14,6 +15,11 @@ from memory_region import (
     MappedRegion,
     SharedMapping,
 )
+
+
+def _scratch(name: String) raises -> String:
+    """A path in a new directory, so runs by different users don't collide."""
+    return mkdtemp() + "/" + name
 
 
 def test_a_dropped_region_frees_itself() raises:
@@ -84,7 +90,7 @@ def test_offsets_are_independent_of_where_the_region_landed() raises:
     base the reader got. If `take` returned addresses this test could not be
     written.
     """
-    var path = String("/tmp/arrow_mlake_region_test.bin")
+    var path = _scratch("arrow_mlake_region_test.bin")
     var region = MappedRegion(path, 4096)
     var writer_base = region.base()
     var bump = BumpAllocator[MappedRegion](region^)
@@ -124,7 +130,7 @@ def _publish(path: String, values: List[Float64]) raises -> Int:
 
 
 def test_a_shared_mapping_reads_by_offset() raises:
-    var path = String("/tmp/memory_region_shared_test.bin")
+    var path = _scratch("memory_region_shared_test.bin")
     var at = _publish(path, [1.5, 2.5, 4.0])
     var mapped = SharedMapping(path)
     assert_equal(mapped.size(), 4096)
@@ -137,7 +143,7 @@ def test_a_shared_mapping_reads_by_offset() raises:
 
 def test_a_shared_mapping_refuses_what_does_not_fit() raises:
     """Offsets come from another process, so they are checked, not trusted."""
-    var path = String("/tmp/memory_region_shared_bounds.bin")
+    var path = _scratch("memory_region_shared_bounds.bin")
     _ = _publish(path, [1.0])
     var mapped = SharedMapping(path)
     # the last 8 bytes fit; one more value does not
@@ -158,7 +164,7 @@ def test_a_shared_mapping_refuses_what_does_not_fit() raises:
 
 
 def test_a_shared_mapping_refuses_an_empty_file() raises:
-    var path = String("/tmp/memory_region_shared_empty.bin")
+    var path = _scratch("memory_region_shared_empty.bin")
     with open(path, "w") as f:
         f.write("")
     with assert_raises(contains="is empty"):
@@ -169,7 +175,7 @@ def test_a_shared_mapping_lives_beside_file_seek() raises:
     """`FileHandle.seek` declares `lseek`; memory-region used to declare it
     with other argument types, and a program using both didn't compile. So
     this test compiling is half of it."""
-    var path = String("/tmp/memory_region_shared_seek.bin")
+    var path = _scratch("memory_region_shared_seek.bin")
     _ = _publish(path, [3.0])
     with open(path, "r") as f:
         assert_equal(Int(f.seek(0, 2)), 4096)

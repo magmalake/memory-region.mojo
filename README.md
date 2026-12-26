@@ -19,10 +19,14 @@ shared memory.
 pixi shelf add memory-region-mojo
 ```
 
-magmalake tins are **git source dependencies, not conda-channel packages** —
-`pixi add memory-region-mojo` finds nothing. The
-[mojoshelf-consume](https://mojoshelf.org/getting-started) skill explains the
-shape if your tooling needs it.
+That adds it from [mojoshelf](https://mojoshelf.org) as a **pixi git source dependency**.
+
+From 0.2.6 it is also a prebuilt conda package on [Mojo Forge](https://forge.mojolang.org), named `memory-region`, for `osx-arm64` and `linux-64`. It is precompiled, so it needs exactly the Mojo version it was built with (1.3.0 for 0.2.6):
+
+```sh
+pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
+pixi add memory-region
+```
 
 ## The idea
 
