@@ -20,6 +20,11 @@ lint = { cmd = "mojolint --lsp -I src src tests" }
 [package]
 name = "memory-region-mojo"
 version = "0.2.6"
+description = "Bytes that survive being moved: a region — heap or shared mapping — and a bump allocator that hands out offsets rather than addresses."
+homepage = "https://magmalake.dev"
+repository = "https://github.com/magmalake/memory-region.mojo"
+license = "Apache-2.0"
+license-file = "LICENSE"
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = "0.3.*" }
