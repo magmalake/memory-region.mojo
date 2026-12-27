@@ -1,6 +1,6 @@
 # memory-region.mojo
 
-[![mojoshelf](https://mojoshelf.org/badge/memory-region-mojo.svg)](https://mojoshelf.org/tins/memory-region-mojo) [![mojo nightly](https://mojoshelf.org/badge/memory-region-mojo/nightly.svg)](https://mojoshelf.org/tins/memory-region-mojo) [![Used by](https://mojourney.dev/badge/magmalake/memory-region.mojo/used-by.svg)](https://mojourney.dev/repos/magmalake/memory-region.mojo#used-by) [![Mojo version](https://mojourney.dev/badge/magmalake/memory-region.mojo/mojo.svg)](https://mojourney.dev/repos/magmalake/memory-region.mojo)
+[![Mojo Forge](https://img.shields.io/badge/Mojo_Forge-memory--region-0ea5e9)](https://prefix.dev/channels/mojo-forge/packages/memory-region) [![Used by](https://mojourney.dev/badge/magmalake/memory-region.mojo/used-by.svg)](https://mojourney.dev/repos/magmalake/memory-region.mojo#used-by) [![Mojo version](https://mojourney.dev/badge/magmalake/memory-region.mojo/mojo.svg)](https://mojourney.dev/repos/magmalake/memory-region.mojo)
 
 [![CI](https://github.com/magmalake/memory-region.mojo/actions/workflows/ci.yml/badge.svg)](https://github.com/magmalake/memory-region.mojo/actions/workflows/ci.yml)
 
@@ -15,18 +15,16 @@ shared memory.
 
 ## Install
 
-```sh
-pixi shelf add memory-region-mojo
-```
-
-That adds it from [mojoshelf](https://mojoshelf.org) as a **pixi git source dependency**.
-
-From 0.2.6 it is also a prebuilt conda package on [Mojo Forge](https://forge.mojolang.org), named `memory-region`, for `osx-arm64` and `linux-64`. It is precompiled, so it needs exactly the Mojo version it was built with (1.3.0 for 0.2.6):
+`memory-region` is on [Mojo Forge](https://forge.mojolang.org), prebuilt for macOS (Apple silicon) and Linux (x86-64). It needs exactly Mojo 1.3.0:
 
 ```sh
-pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
-pixi add "https://forge.mojolang.org::memory-region"
+pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.mojolang.org && cd app
+pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::memory-region"
 ```
+
+[mojoshelf](https://mojoshelf.org) has `memory-region-mojo` 0.2.6, which `pixi shelf add memory-region-mojo`
+builds from source. Newer versions are only on Mojo Forge. Use one or the other in a project: they install
+the same files.
 
 ## The idea
 
