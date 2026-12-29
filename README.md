@@ -22,10 +22,6 @@ pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.m
 pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::memory-region"
 ```
 
-[mojoshelf](https://mojoshelf.org) has `memory-region-mojo` 0.2.6, which `pixi shelf add memory-region-mojo`
-builds from source. Newer versions are only on Mojo Forge. Use one or the other in a project: they install
-the same files.
-
 ## The idea
 
 ```mojo
